@@ -3,376 +3,539 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090909" />
+  <meta name="description" content="DJ Desolate — Aleksei, DJ из Минска. Социальные сети, расписание выступлений и контакты для сотрудничества." />
   <title>DJ Desolate</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
 
   <style>
+    :root {
+      --red: #a51620;
+      --red-bright: #d52b35;
+      --red-muted: #a86a70;
+      --surface: rgba(18, 15, 16, 0.94);
+      --line: rgba(190, 45, 55, 0.48);
+    }
+
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    html, body {
-      height: 100%;
-      overflow: hidden;
-      font-family: 'Orbitron', sans-serif;
-      background: black;
-      color: white;
+    html { min-height: 100%; color-scheme: dark; }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: #080808;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
+
+    button, a { -webkit-tap-highlight-color: transparent; }
 
     .Backgroundphoto {
       position: relative;
-      width: 100vw;
-      height: 100vh;
-      background: url('Desolate2.JPG') center center / cover no-repeat;
+      isolation: isolate;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100svh;
+      background: url('Desolate2.jpg') center center / cover no-repeat;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
+      padding: 56px 20px;
     }
 
     .Backgroundphoto::before {
       content: "";
       position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: rgba(0, 0, 0, 0.4);
-      z-index: 1;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at center, rgba(0,0,0,.24) 0%, rgba(0,0,0,.56) 65%, rgba(0,0,0,.82) 100%),
+        linear-gradient(180deg, rgba(0,0,0,.38), rgba(15,0,2,.48));
+    }
+
+    .Backgroundphoto::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      box-shadow: inset 0 0 150px 35px rgba(0,0,0,.68);
     }
 
     .noise {
       position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
+      inset: 0;
       background-image: url('https://grainy-gradients.vercel.app/noise.svg');
-      opacity: 0.06;
-      z-index: 2;
+      opacity: .045;
+      z-index: 0;
       pointer-events: none;
-      animation: noiseMove 12s linear infinite;
-    }
-
-    @keyframes noiseMove {
-      0% { transform: translate(0, 0); }
-      100% { transform: translate(-10%, -10%); }
     }
 
     .content {
       position: relative;
-      z-index: 3;
+      z-index: 1;
+      width: min(100%, 760px);
       color: #fff;
     }
 
     .content h1 {
-      font-size: 3.5rem;
-      text-shadow: 0 0 14px #880f0f;
-      animation: flicker 3.5s infinite;
-      margin-bottom: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.4rem, 7vw, 3.65rem);
+      font-weight: 700;
+      letter-spacing: .075em;
+      line-height: 1.15;
+      margin-bottom: 13px;
+      text-shadow: 0 0 12px rgba(165,22,32,.65), 0 0 34px rgba(165,22,32,.28);
     }
 
-    .content p {
-      font-size: 1.1rem;
-      color: #ff3232;
-      margin-bottom: 20px;
+    .tagline {
+      font-size: .98rem;
+      font-weight: 500;
+      letter-spacing: .07em;
+      color: #d4bfc1;
+      margin-bottom: 30px;
+    }
+
+    .donate, .info-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 11px 27px;
+      border-radius: 40px;
+      font-family: 'Inter', sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      letter-spacing: .035em;
+      color: #fff;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
     }
 
     .donate {
-      padding: 10px 26px;
-      font-size: 1rem;
-      border-radius: 40px;
-      background: linear-gradient(90deg, #880f0f, #880f0f);
-      color: white;
-      text-decoration: none;
-      box-shadow: 0 0 20px #880f0f;
-      display: inline-block;
-      animation: pulse 2s infinite ease-in-out;
-      cursor: pointer;
+      background: linear-gradient(135deg, #751019, #a51620);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 7px 25px rgba(120,12,22,.3);
     }
 
-    @keyframes pulse {
-      0% { transform: scale(1); box-shadow: 0 0 12px #880f0f; }
-      50% { transform: scale(1.07); box-shadow: 0 0 24px #880f0f; }
-      100% { transform: scale(1); box-shadow: 0 0 12px #880f0f; }
+    .donate:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #941722, #c0202c);
+      box-shadow: 0 9px 30px rgba(165,22,32,.42);
     }
 
-    .carousel-wrapper {
-      margin-top: 30px;
-      width: 100%;
-      position: relative;
-      height: 80px;
-      z-index: 3;
-    }
+    .carousel-wrapper { margin-top: 32px; width: 100%; }
 
     .carousel-track {
       display: flex;
       justify-content: center;
-      gap: 40px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
     }
 
     .icon {
       flex: none;
-      width: 60px;
-      height: 60px;
-      font-size: 1.7rem;
-      color: white;
+      width: 54px;
+      height: 54px;
+      font-size: 1.45rem;
+      color: #f4eeee;
+      border: 1px solid rgba(255,255,255,.13);
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(18,15,16,.48);
+      backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.3s, background 0.3s;
-      animation: pulseIcon 2s infinite ease-in-out;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .22s ease, color .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
     }
 
     .icon:hover {
-      transform: scale(1.2);
-      background: rgba(255, 182, 213, 0.2);
+      transform: translateY(-4px);
+      color: #fff;
+      background: rgba(125,17,27,.76);
+      border-color: rgba(225,75,85,.72);
+      box-shadow: 0 7px 22px rgba(165,22,32,.25);
     }
 
-    @keyframes flicker {
-      0%, 100% { text-shadow: 0 0 12px #880f0f; }
-      50% { text-shadow: 0 0 24px #ff3232; }
+    .additional-info { margin-top: 27px; text-align: center; }
+
+    .additional-info p {
+      font-size: .84rem;
+      font-weight: 400;
+      color: #b58b8e;
+      margin-bottom: 17px;
+      line-height: 1.8;
+      letter-spacing: .01em;
     }
 
-    @keyframes pulseIcon {
-      0% { transform: scale(1); box-shadow: 0 0 8px #880f0f; }
-      50% { transform: scale(1.1); box-shadow: 0 0 18px #880f0f; }
-      100% { transform: scale(1); box-shadow: 0 0 8px #880f0f; }
+    .info-button {
+      min-height: 42px;
+      padding: 10px 23px;
+      font-size: .82rem;
+      background: rgba(10,8,9,.22);
+      border: 1px solid rgba(165,22,32,.72);
+      box-shadow: 0 0 17px rgba(136,15,15,.12);
     }
 
-    @media (max-width: 768px) {
-      .content h1 { font-size: 2rem; }
-      .content p { font-size: 1rem; }
-      .icon { width: 50px; height: 50px; font-size: 1.4rem; margin: 0 14px; }
+    .info-button:hover {
+      transform: translateY(-2px);
+      background: rgba(125,17,27,.78);
+      border-color: #bd303a;
+      box-shadow: 0 7px 23px rgba(165,22,32,.25);
     }
 
-    /* ===== Модальное окно ===== */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid #ef6871;
+      outline-offset: 4px;
+    }
+
+    /* Modal windows */
     .modal-bg {
       position: fixed;
-      top: 0; left: 0;
-      width: 100vw; height: 100vh;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(3px);
+      inset: 0;
+      background: rgba(0,0,0,.78);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 999;
+      padding: 18px;
+      overflow-y: auto;
     }
 
+    .modal-bg.is-open { display: flex; }
+
     .modal {
-      background: #1a1a1a;
-      border: 2px solid #880f0f;
-      padding: 30px;
-      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 29px;
+      border-radius: 16px;
       text-align: center;
       color: #fff;
-      box-shadow: 0 0 20px #880f0f;
-      max-width: 90%;
-      animation: scaleIn 0.3s ease forwards;
+      box-shadow: 0 18px 65px rgba(0,0,0,.58), 0 0 28px rgba(136,15,15,.18);
+      max-width: 100%;
+      width: 460px;
+      max-height: min(86vh, 760px);
+      overflow-y: auto;
+      animation: scaleIn .24s ease both;
     }
 
     .modal h2 {
-      margin-bottom: 10px;
-      color: #880f0f;
+      margin-bottom: 22px;
+      color: #e05a63;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: .045em;
+      text-shadow: 0 0 16px rgba(136,15,15,.35);
     }
 
+    .modal p {
+      font-size: .86rem;
+      font-weight: 500;
+      color: #d88a90;
+      margin-bottom: 9px;
+    }
+
+    #modal > .modal > p:nth-of-type(2) { color: #eee; }
+
     .card-box {
-      background: rgba(255, 255, 255, 0.05);
-      padding: 10px 15px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.075);
+      padding: 11px 12px;
       border-radius: 10px;
-      margin: 10px auto 20px;
+      margin: 10px auto 19px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       max-width: 100%;
-      white-space: nowrap;
-      overflow-x: auto;
     }
 
     .card-box span {
-      font-family: monospace;
-      font-size: 1.1rem;
-      color: #fff;
-      white-space: nowrap;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .92rem;
+      color: #f4eeee;
     }
 
-    .card-box button {
-      background: #880f0f;
-      border: none;
+    .card-box button, .close-btn {
+      background: #85131c;
+      border: 1px solid #a3212b;
       color: white;
-      padding: 6px 14px;
-      border-radius: 6px;
-      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-family: 'Inter', sans-serif;
+      font-size: .8rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: background 0.3s;
+      transition: .2s ease;
       flex-shrink: 0;
     }
 
-    .card-box button:hover {
-      background: #880f0f;
-    }
-
-    .crypto-box {
-      background: rgba(255, 255, 255, 0.05);
-      padding: 10px 15px;
-      border-radius: 10px;
-      margin: 10px auto 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      max-width: 100%;
-      white-space: nowrap;
-      overflow-x: auto;
-    }
-
-    .crypto-box span {
-      font-family: monospace;
-      font-size: 1.1rem;
-      color: #fff;
-      white-space: nowrap;
-    }
-
-    .crypto-box button {
-      background: #880f0f;
-      border: none;
-      color: white;
-      padding: 6px 14px;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: background 0.3s;
-      flex-shrink: 0;
-    }
-
-    .crypto-box button:hover {
-      background: #880f0f;
+    .card-box button:hover, .close-btn:hover {
+      background: #ad202b;
+      border-color: #d34a54;
+      box-shadow: 0 0 15px rgba(136,15,15,.28);
     }
 
     .close-btn {
-      margin-top: 10px;
+      margin-top: 12px;
       background: transparent;
-      color: #ccc;
-      border: 1px solid #777;
-      padding: 6px 14px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: 0.3s;
+      color: #d4c6c7;
+      border-color: rgba(255,255,255,.2);
+      padding: 9px 20px;
     }
 
-    .close-btn:hover {
-      background: #880f0f;
-      color: white;
-      border-color: #880f0f;
+    .about-text {
+      color: #d5a0a3;
+      font-size: .88rem;
+      line-height: 1.8;
+      margin: 14px 0 19px;
+      text-align: center;
+    }
+
+    .about-text strong {
+      display: inline-block;
+      color: #c16b72;
+      font-size: .78rem;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .about-text ul { list-style: none; margin: 9px 0 17px; }
+
+    .about-text li {
+      color: #c16b72;
+      font-size: .8rem;
+      font-weight: 500;
+      margin: 6px 0;
+    }
+
+    .copy-status {
+      min-height: 1.2em;
+      margin-top: 10px;
+      color: #d99ba0;
+      font-size: .78rem;
     }
 
     @keyframes scaleIn {
-      from { transform: scale(0.9); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
+      from { transform: translateY(8px) scale(.98); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    @media (max-width: 600px) {
+      .Backgroundphoto { padding: 42px 18px; }
+      .content h1 { letter-spacing: .045em; }
+      .tagline { font-size: .82rem; margin-bottom: 25px; }
+      .carousel-wrapper { margin-top: 27px; }
+      .carousel-track { gap: 14px; }
+      .icon { width: 49px; height: 49px; font-size: 1.3rem; }
+      .additional-info { margin-top: 23px; }
+      .additional-info p { font-size: .78rem; }
+      .modal { padding: 24px 18px; border-radius: 13px; }
+      .about-text { font-size: .82rem; }
+      .card-box span { font-size: .8rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
+
 <body>
-
   <section class="Backgroundphoto">
-    <div class="Backgroundphoto::before"></div>
-    <div class="noise"></div>
+    <div class="noise" aria-hidden="true"></div>
 
-    <div class="content">
+    <main class="content">
       <h1>DJ Desolate</h1>
-      <p>Aleksei · 24yo · Minsk · Belarus</p>
-      <a class="donate" onclick="openModal()">Donate</a>
-  
+      <p class="tagline">Aleksei · 24yo · Minsk · Belarus</p>
+
+      <a class="donate" href="#donate" role="button" onclick="openModal(); return false;">Donate</a>
 
       <div class="carousel-wrapper">
-        <div class="carousel-track">
-          <a href="https://t.me/DesolateDJ" class="icon"><i class="bi bi-telegram"></i></a>
-          <a href="https://www.instagram.com/idesolate13" class="icon"><i class="bi bi-instagram"></i></a>
-          <a href="https://www.tiktok.com/@djdesolateofficial?_t=ZM-8ylNOA0dD3F&_r=1" class="icon"><i class="bi bi-tiktok"></i></a>
-          <a onclick="openModalCrypto()" class="icon"><i class="bi bi-envelope-at-fill"></i></a>
-        </div>
+        <nav class="carousel-track" aria-label="Social media and crypto">
+          <a href="https://t.me/DesolateDJ" class="icon" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+            <i class="bi bi-telegram" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.instagram.com/idesolate13" class="icon" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <i class="bi bi-instagram" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.tiktok.com/@djdesolateofficial?_t=ZM-8ylNOA0dD3F&_r=1" class="icon" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <i class="bi bi-tiktok" aria-hidden="true"></i>
+          </a>
+          <a href="#crypto" onclick="openModalCrypto(); return false;" class="icon" role="button" aria-label="Crypto donation">
+            <i class="bi bi-currency-bitcoin" aria-hidden="true"></i>
+          </a>
+        </nav>
       </div>
-    </div>
+
+      <div class="additional-info">
+        <p>
+          Актуальное расписание выступлений — в Telegram и Instagram.
+          <br>
+          Подробнее обо мне — ниже.
+        </p>
+        <a class="info-button" href="#about" role="button" onclick="openInfoModal(); return false;">More information</a>
+      </div>
+    </main>
   </section>
 
-  <div class="modal-bg" id="modal">
+  <!-- Donate modal -->
+  <div class="modal-bg" id="modal" role="dialog" aria-modal="true" aria-labelledby="donate-title" onclick="closeOnBackdrop(event, 'modal')">
     <div class="modal">
-      <h2>Donate information</h2>
+      <h2 id="donate-title">Donate information</h2>
       <p>Card number:</p>
       <p>Belarusbank 08/27</p>
       <div class="card-box">
         <span id="card-number">4255 1901 3578 4471</span>
-        <button onclick="copyCard()">Copy</button>
+        <button type="button" onclick="copyCard()">Copy</button>
       </div>
-     
-      <button class="close-btn" onclick="closeModal()">Close</button>
+      <p class="copy-status" id="copy-status" aria-live="polite"></p>
+      <button class="close-btn" type="button" onclick="closeModal()">Close</button>
     </div>
   </div>
 
-<div class="modal-bg" id="modalCrypto">
-  <div class="modal">
-    <h2>Crypto donate</h2>
-
-    <p>USDT (TRC20):</p>
-    <div class="card-box">
-      <span id="crypto-1">TXs4gf52Mmo9mF4Pv6DY1mfkDYS2jyQA6r</span>
-      <button onclick="copyCrypto('crypto-1')">Copy</button>
-    </div>
-
+  <!-- Crypto donate modal -->
+  <div class="modal-bg" id="modalCrypto" role="dialog" aria-modal="true" aria-labelledby="crypto-title" onclick="closeOnBackdrop(event, 'modalCrypto')">
+    <div class="modal">
+      <h2 id="crypto-title">Crypto donate</h2>
+      <p>USDT (TRC20):</p>
+      <div class="card-box"><span>USDT (TRC20)</span><button type="button" onclick="copyCrypto('crypto-1')">Copy</button></div>
       <p>USDT (BEP20):</p>
-    <div class="card-box">
-      <span id="crypto-5">0x8A0F48999EA7c6Ce0744B5eBBeBDef37643AfAf2</span>
-      <button onclick="copyCrypto('crypto-5')">Copy</button>
+      <div class="card-box"><span>USDT (BEP20)</span><button type="button" onclick="copyCrypto('crypto-5')">Copy</button></div>
+      <p>GRAM (TON):</p>
+      <div class="card-box"><span>GRAM (TON)</span><button type="button" onclick="copyCrypto('crypto-2')">Copy</button></div>
+      <p>Bitcoin (BTC):</p>
+      <div class="card-box"><span>Bitcoin (BTC)</span><button type="button" onclick="copyCrypto('crypto-3')">Copy</button></div>
+      <p class="copy-status" id="crypto-copy-status" aria-live="polite"></p>
+      <button class="close-btn" type="button" onclick="closeModalCrypto()">Close</button>
     </div>
-
-    <p>GRAM (TON):</p>
-    <div class="card-box">
-      <span id="crypto-2">UQBOAOdc9rx1sJLj-uGLpqfUquSCjZqGzZhWmqauhpip2s18</span>
-      <button onclick="copyCrypto('crypto-2')">Copy</button>
-    </div>
-
-    <p>Bitcoin (BTC):</p>
-    <div class="card-box">
-      <span id="crypto-3">bc1qq9ky453sknu22avhephxms563ll22dpwhcl2sq</span>
-      <button onclick="copyCrypto('crypto-3')">Copy</button>
-    </div>
-
-    <button class="close-btn" onclick="closeModalCrypto()">Close</button>
   </div>
-</div>
 
+  <!-- More information modal -->
+  <div class="modal-bg" id="modalInfo" role="dialog" aria-modal="true" aria-labelledby="about-title" onclick="closeOnBackdrop(event, 'modalInfo')">
+    <div class="modal">
+      <h2 id="about-title">About me</h2>
+      <div class="about-text">
+        Привет! Меня зовут Алексей, также известен как DJ Desolate.
+        <br><br>
+        Занимаюсь диджеингом с середины 2025 года. Интересуюсь различными музыкальными направлениями и форматами выступлений.
+        <br><br>
+        Веду социальные сети — ссылки на них Вы можете найти на моей персональной странице.
+        <br><br>
+        Открыт к предложениям о работе и сотрудничестве как с заведениями, так и с организаторами мероприятий различного формата.
+        <br><br>
+        <strong>Заведения на ул. Зыбицкой, 6, в которых я выступаю:</strong>
+        <ul>
+          <li>Bar Krot</li>
+          <li>Magic Bar</li>
+          <li>Grimerka</li>
+        </ul>
+        Буду рад видеть Вас на своих выступлениях и сделать Ваш вечер ярче своей музыкой!
+      </div>
+      <button class="close-btn" type="button" onclick="closeInfoModal()">Close</button>
+    </div>
+  </div>
+
+  <!-- Hidden wallet addresses -->
+  <div hidden>
+    <span id="crypto-1">TXs4gf52Mmo9mF4Pv6DY1mfkDYS2jyQA6r</span>
+    <span id="crypto-5">0x8A0F48999EA7c6Ce0744B5eBBeBDef37643AfAf2</span>
+    <span id="crypto-2">UQBOAOdc9rx1sJLj-uGLpqfUquSCjZqGzZhWmqauhpip2s18</span>
+    <span id="crypto-3">bc1qq9ky453sknu22avhephxms563ll22dpwhcl2sq</span>
+  </div>
 
   <script>
-    function openModal() {
-      document.getElementById('modal').style.display = 'flex';
+    const modalIds = ['modal', 'modalCrypto', 'modalInfo'];
+    let lastFocusedElement = null;
+
+    function openDialog(id) {
+      lastFocusedElement = document.activeElement;
+      const dialog = document.getElementById(id);
+      dialog.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      const firstButton = dialog.querySelector('button');
+      if (firstButton) firstButton.focus();
     }
 
-    function closeModal() {
-      document.getElementById('modal').style.display = 'none';
+    function closeDialog(id) {
+      document.getElementById(id).classList.remove('is-open');
+      if (!modalIds.some(modalId => document.getElementById(modalId).classList.contains('is-open'))) {
+        document.body.style.overflow = '';
+      }
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus();
     }
 
-      function openModalCrypto() {
-      document.getElementById('modalCrypto').style.display = 'flex';
+    function openModal() { openDialog('modal'); }
+    function closeModal() { closeDialog('modal'); }
+    function openModalCrypto() { openDialog('modalCrypto'); }
+    function closeModalCrypto() { closeDialog('modalCrypto'); }
+    function openInfoModal() { openDialog('modalInfo'); }
+    function closeInfoModal() { closeDialog('modalInfo'); }
+
+    function closeOnBackdrop(event, id) {
+      if (event.target.id === id) closeDialog(id);
     }
 
-    function closeModalCrypto() {
-      document.getElementById('modalCrypto').style.display = 'none';
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        const openModal = modalIds.find(id => document.getElementById(id).classList.contains('is-open'));
+        if (openModal) closeDialog(openModal);
+      }
+    });
+
+    async function copyText(value, statusId) {
+      const status = document.getElementById(statusId);
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(value);
+        } else {
+          const helper = document.createElement('textarea');
+          helper.value = value;
+          helper.style.position = 'fixed';
+          helper.style.opacity = '0';
+          document.body.appendChild(helper);
+          helper.select();
+          const copied = document.execCommand('copy');
+          helper.remove();
+          if (!copied) throw new Error('Copy failed');
+        }
+        status.textContent = 'Copied successfully!';
+      } catch {
+        status.textContent = 'Copy failed. Please try again.';
+      }
     }
 
     function copyCard() {
-      const number = document.getElementById('card-number').innerText;
-      navigator.clipboard.writeText(number).then(() => {
-        alert('Copied successfully!');
-      });
+      const number = document.getElementById('card-number').innerText.trim();
+      copyText(number, 'copy-status');
     }
 
     function copyCrypto(elementId) {
-  const number = document.getElementById(elementId).innerText.trim();
-  navigator.clipboard.writeText(number).then(() => {
-    alert('Copied successfully!');
-  });
+      const address = document.getElementById(elementId).innerText.trim();
+      copyText(address, 'crypto-copy-status');
     }
   </script>
-
 </body>
 </html>
